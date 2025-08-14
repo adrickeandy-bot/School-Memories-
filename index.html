@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RCSS MEMORIES</title>
+<style>
+/* Reset and global styles */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffb6c1, #87cefa);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  min-height: 100vh;
+}
+h1 {
+  font-size: 3em;
+  margin-bottom: 30px;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+}
+.pills, .sub-pills {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+.pill {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 12px 25px;
+  border-radius: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  border: 2px solid white;
+}
+.pill:hover {
+  background: white;
+  color: #333;
+  transform: scale(1.05);
+}
+.pill:active {
+  transform: scale(0.95);
+}
+.interface {
+  display: none;
+  opacity: 0;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 700px;
+  backdrop-filter: blur(10px);
+  transition: opacity 0.6s ease, transform 0.3s ease;
+  position: relative;
+  transform: scale(0.95);
+}
+.interface.show {
+  display: block;
+  opacity: 1;
+  transform: scale(1);
+}
+.back-button {
+  margin-bottom: 20px;
+  background: white;
+  color: #333;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  font-weight: bold;
+}
+.sub-section-container {
+  min-height: 150px;
+  margin-top: 15px;
+  position: relative;
+}
+.sub-section {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  display: block;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.sub-section.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.gallery-item {
+  display: inline-block;
+  margin: 5px;
+}
+.gallery-item img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.gallery-item img:hover {
+  transform: scale(1.05);
+}
+.gallery-item p {
+  font-size: 0.7em;
+  margin: 3px 0 0 0;
+  color: white;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+#lightbox {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+#lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+.comments {
+  max-width: 500px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 20px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+}
+.comment-list {
+  max-height: 200px; /* Make comments scrollable */
+  overflow-y: auto;
+  padding-right: 5px;
+}
+.comment-list::-webkit-scrollbar {
+  width: 8px;
+}
+.comment-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+.comment-list::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ffb6c1, #87cefa);
+  border-radius: 10px;
+}
+.comment-list::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff99aa, #6bb8f0);
+}
+.comment {
+  text-align: left;
+  margin-bottom: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px;
+  border-radius: 8px;
+}
+.comment strong {
+  display: block;
+  font-size: 0.9em;
+  color: #ffe4e1;
+}
+input, textarea, button {
+  width: 100%;
+  padding: 8px;
+  margin: 5px 0;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+}
+button {
+  background: white;
+  color: #333;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover {
+  background: #ffe4e1;
+}
+/* Nickname-specific styles */
+.nickname-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  padding: 20px 0;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+}
+.nickname {
+  color: #ff6699;
+  font-weight: bold;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+  font-size: 1.1em;
+  text-align: left;
+}
+/* New styles for Memories section */
+.post-section {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+.post-header {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.post-content img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+.reactions {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+}
+.reactions span {
+  cursor: pointer;
+  font-size: 1.5em;
+  transition: transform 0.2s;
+  user-select: none; /* Prevents text selection on emoji click */
+}
+.reactions span:hover {
+  transform: scale(1.2);
+}
+.upload-space {
+  margin-bottom: 20px;
+  padding: 20px;
+  border: 2px dashed rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  text-align: center;
+}
+.upload-space input[type="file"] {
+  border: none;
+  padding: 0;
+  width: auto;
+}
+.comment-form {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.comment-form textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  resize: vertical;
+}
+.comment-form button {
+  width: auto;
+  align-self: flex-start;
+  padding: 5px 10px;
+}
+@media (max-width: 600px) {
+  .nickname-container {
+    grid-template-columns: 1fr;
+  }
+}
+/* Post creation modal */
+.create-post-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: white;
+  color: #ffb6c1;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 2em;
+  line-height: 1;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  z-index: 900;
+  transition: transform 0.2s;
+}
+.create-post-btn:hover {
+  transform: scale(1.1);
+}
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.6);
+  backdrop-filter: blur(5px);
+  padding-top: 60px;
+}
+.modal-content {
+  background: rgba(255, 255, 255, 0.2);
+  margin: 5% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+  max-width: 500px;
+  border-radius: 15px;
+  position: relative;
+  animation-name: animatetop;
+  animation-duration: 0.4s;
+}
+@keyframes animatetop {
+  from { top: -300px; opacity: 0; }
+  to { top: 0; opacity: 1; }
+}
+.close-btn {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+.close-btn:hover, .close-btn:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+.modal-content h3 {
+  color: white;
+}
+.post-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.post-form input, .post-form textarea {
+  background: rgba(255, 255, 255, 0.8);
+  color: #333;
+}
+.post-form button {
+  background: #ffb6c1;
+  color: white;
+}
+.post-form button:hover {
+  background: #ff99aa;
+}
+</style>
+</head>
+<body>
+
+<div id="mainContent">
+<h1>RCSS MEMORIES</h1>
+
+<div class="pills">
+  <div class="pill" onclick="openInterface('sportsInterface')">Sports</div>
+  <div class="pill" onclick="openInterface('electionsInterface')">Elections</div>
+  <div class="pill" onclick="openInterface('nicknamesInterface')">Nicknames</div>
+  <div class="pill" onclick="openInterface('teachersInterface')">Teachers</div>
+  <div class="pill" onclick="openInterface('stubbornInterface')">Top Stubborn</div>
+  <div class="pill" onclick="openInterface('celebritiesInterface')">Celebrities</div>
+  <div class="pill" onclick="openInterface('partiesInterface')">Parties</div>
+  <div class="pill" onclick="openInterface('memoriesInterface')">Memories</div>
+</div>
+
+<div class="comments" id="main-comments">
+  <h2>Leave a Comment</h2>
+  <input type="text" id="name" placeholder="Your name">
+  <textarea id="message" placeholder="Your comment"></textarea>
+  <button onclick="addCommentToMain()">Post Comment</button>
+  <div id="commentList" class="comment-list"></div>
+</div>
+</div>
+
+<button class="create-post-btn" onclick="openPostModal()">+</button>
+
+<div id="postModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closePostModal()">&times;</span>
+    <h3>Create a New Post</h3>
+    <form id="postForm" class="post-form">
+      <input type="text" id="postName" placeholder="Your name">
+      <textarea id="postMessage" placeholder="What's on your mind?"></textarea>
+      <input type="file" id="postPhoto" accept="image/*">
+      <button type="button" onclick="createNewPost()">Post</button>
+    </form>
+  </div>
+</div>
+
+<div id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="">
+</div>
+
+<script>
+// Data structure for all content
+const siteData = {
+  sportsInterface: {
+    title: 'Sports',
+    subPills: ['Football', 'Basketball', 'Volleyball', 'Tennis', 'Athletics'],
+    content: {
+      Football: [
+        { src: "https://images2.imgbox.com/b3/4d/8vp39tvF_o.jpg", caption: "Football image 1" },
+        { src: "https://images2.imgbox.com/80/c7/l9KFgmje_o.jpg", caption: "Football image 2" },
+        { src: "https://images2.imgbox.com/bb/91/of06ohgf_o.jpg", caption: "Football image 3" },
+        { src: "https://images2.imgbox.com/41/69/1P5vLsp3_o.jpg", caption: "Football image 4" },
+        { src: "https://images2.imgbox.com/5a/21/rW7KKimO_o.jpg", caption: "Football image 5" },
+        { src: "https://images2.imgbox.com/05/b1/6CqNIctj_o.jpg", caption: "Football image 6" },
+        { src: "https://images2.imgbox.com/cd/2f/JaD5kvZz_o.jpg", caption: "Football image 7" },
+      ],
+      Athletics: [
+        { src: "https://images2.imgbox.com/cd/2f/JaD5kvZz_o.jpg", caption: "Athletics image 1" },
+        { src: "https://images2.imgbox.com/35/ac/4QE2PjUg_o.jpg", caption: "Athletics image 2" },
+        { src: "https://images2.imgbox.com/5a/21/rW7KKimO_o.jpg", caption: "Athletics image 3" },
+        { src: "https://images2.imgbox.com/05/b1/6CqNIctj_o.jpg", caption: "Athletics image 4" },
+        { src: "https://images2.imgbox.com/80/c7/l9KFgmje_o.jpg", caption: "Athletics image 5" },
+        { src: "https://images2.imgbox.com/b3/4d/8vp39tvF_o.jpg", caption: "Athletics image 6" },
+        { src: "https://images2.imgbox.com/bb/91/of06ohgf_o.jpg", caption: "Athletics image 7" },
+        { src: "https://images2.imgbox.com/41/69/1P5vLsp3_o.jpg", caption: "Athletics image 8" },
+      ],
+    }
+  },
+  electionsInterface: { title: 'Elections', subPills: ['Campaigns', 'Voting Day', 'Results'], content: {} },
+  nicknamesInterface: {
+    title: 'Nicknames',
+    subPills: ['Funny', 'Cute', 'Unique'],
+    content: {
+      Funny: [
+        'Badizo2️⃣3️⃣', 'Ujah Mayor 🤗', 'Richokot🫣🫣', 'Kiddy🤪', 'Adricke Andy🫡🫡', 
+        'Demi (The pastor) ✝️', 'Z-Man⚽', 'Omahloyeh👨‍🏫', 'Navincen (De Bruinno)💪', 
+        'StarBoy🌟💫', 'Saidu Funga💂🎖️', 'Blackford (Dillish) 🏐🏐', 'Telles (Otakgo) ⛪✝️', 
+        'Sabinio🥹🥹', 'Balis (The Dj) 🎧🎶',
+        'Nipolijah (NIPs)😎', 'Bidongo (BIDs)🤠🤠', 'Ocula💃💃👮‍♀️', 'Acool👽', 'Disan💦', 
+        'Petago🫠🙃', 'Isco (Baker)💪💪', 'Isoo➗➕', 'Wac_awaca😆', 'Ambroziil🤪', 
+        'Roney (Abai)👽', 'Siblixt (Osoo)🤪', 'Paco (Force)💪', 'Balis (The Dj) 🎧🎶'
+      ],
+    }
+  },
+  teachersInterface: { title: 'Teachers', subPills: ['Math', 'Science', 'English', 'History'], content: {} },
+  stubbornInterface: { title: 'Top Stubborn', subPills: ['Boys', 'Girls', 'Mixed'], content: {} },
+  celebritiesInterface: { title: 'Celebrities', subPills: ['Actors', 'Musicians', 'Famous Students'], content: {} },
+  partiesInterface: {
+    title: 'Parties',
+    subPills: ['Birthday', 'Farewell', 'Christmas'],
+    content: {
+      Farewell: [
+        { src: "https://images2.imgbox.com/cd/4a/IURW8djY_o.jpg", caption: "Farewell image 1" },
+        { src: "https://images2.imgbox.com/e0/89/JtZYgfG5_o.jpg", caption: "Farewell image 2" },
+      ],
+    }
+  },
+  memoriesInterface: {
+    title: 'Memories',
+    subPills: ['Class Album', 'Moments', 'Stories'],
+    content: {
+      'Class Album': [
+        { type: 'upload' }
+      ],
+      Moments: [
+        { type: 'post', user: 'Admin', text: 'This is a sample post. Feel free to add your own!', image: 'https://via.placeholder.com/400x200?text=Your+Photo+Here' }
+      ],
+      Stories: [
+        { type: 'post', user: 'Admin', text: 'Sharing a memory from our school days!', image: 'https://via.placeholder.com/400x200?text=Your+Photo+Here' }
+      ]
+    }
+  }
+};
+
+// Generate all interfaces dynamically based on data object
+function generateInterfaces() {
+  for (const id in siteData) {
+    const sectionData = siteData[id];
+    const container = document.createElement('div');
+    container.id = id;
+    container.className = 'interface';
+    container.innerHTML = `
+      <button class="back-button" onclick="backToMain()">← Back</button>
+      <h2>${sectionData.title}</h2>
+      <div class="sub-pills"></div>
+      <div class="sub-section-container"></div>
+    `;
+    document.body.appendChild(container);
+
+    const subPills = container.querySelector('.sub-pills');
+    const subContainer = container.querySelector('.sub-section-container');
+
+    sectionData.subPills.forEach(sub => {
+      const pill = document.createElement('div');
+      pill.className = 'pill';
+      pill.textContent = sub;
+      pill.onclick = () => showSubSection(sub, id);
+      subPills.appendChild(pill);
+
+      const subDiv = document.createElement('div');
+      subDiv.className = 'sub-section';
+      subDiv.id = sub;
+
+      const content = sectionData.content[sub];
+      if (content) {
+        if (sub === 'Class Album' && content[0].type === 'upload') {
+          const uploadDiv = document.createElement('div');
+          uploadDiv.className = 'upload-space';
+          uploadDiv.innerHTML = `
+            <h3>Upload Photos & Videos</h3>
+            <p>Select files to add to the album.</p>
+            <input type="file" multiple accept="image/*,video/*">
+          `;
+          subDiv.appendChild(uploadDiv);
+        } else if (content[0] && content[0].type === 'post') {
+          content.forEach((item, index) => {
+            const post = document.createElement('div');
+            post.className = 'post-section';
+            post.id = `post-${id}-${sub}-${index}`;
+            post.innerHTML = `
+              <div class="post-header"><strong>${item.user}</strong></div>
+              <p>${item.text}</p>
+              <div class="post-content">
+                <img src="${item.image}" alt="User post image">
+              </div>
+              <div class="reactions">
+                <span onclick="react(this, '👍')">👍</span>
+                <span onclick="react(this, '❤️')">❤️</span>
+                <span onclick="react(this, '😂')">😂</span>
+              </div>
+              <div class="comments-section">
+                <h4>Comments</h4>
+                <div class="comment-list" id="post-comment-list-${id}-${sub}-${index}"></div>
+                <div class="comment-form">
+                    <textarea id="comment-text-${id}-${sub}-${index}" placeholder="Write a comment..."></textarea>
+                    <button onclick="addCommentToPost(this, 'post-comment-list-${id}-${sub}-${index}')">Post Comment</button>
+                </div>
+              </div>
+            `;
+            subDiv.appendChild(post);
+          });
+        }
+        // Handle image galleries (existing functionality)
+        else if (Array.isArray(content) && content[0] && content[0].src) {
+          content.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'gallery-item';
+            const img = document.createElement('img');
+            img.src = item.src;
+            img.onclick = () => openLightbox(img.src);
+            const p = document.createElement('p');
+            p.textContent = item.caption;
+            div.appendChild(img);
+            div.appendChild(p);
+            subDiv.appendChild(div);
+          });
+        }
+        // Handle nicknames (existing functionality)
+        else if (Array.isArray(content)) {
+          const nicknameContainer = document.createElement('div');
+          nicknameContainer.className = 'nickname-container';
+          content.forEach(name => {
+            const span = document.createElement('span');
+            span.className = 'nickname';
+            span.textContent = name;
+            nicknameContainer.appendChild(span);
+          });
+          subDiv.appendChild(nicknameContainer);
+        }
+      } else {
+        // Placeholder images for all other sections
+        for (let i = 1; i <= 2; i++) {
+          const div = document.createElement('div');
+          div.className = 'gallery-item';
+          const img = document.createElement('img');
+          img.src = `https://via.placeholder.com/100?text=${sub}${i}`;
+          img.onclick = () => openLightbox(img.src);
+          const p = document.createElement('p');
+          p.textContent = `${sub} Image ${i}`;
+          div.appendChild(img);
+          div.appendChild(p);
+          subDiv.appendChild(div);
+        }
+      }
+      subContainer.appendChild(subDiv);
+    });
+  }
+}
+
+// Global functions
+function openInterface(id) {
+  document.getElementById('mainContent').style.display = 'none';
+  document.querySelectorAll('.interface').forEach(el => el.classList.remove('show'));
+  const el = document.getElementById(id);
+  el.style.display = 'block';
+  setTimeout(() => el.classList.add('show'), 50);
+}
+function backToMain() {
+  document.querySelectorAll('.interface').forEach(el => {
+    el.classList.remove('show');
+    setTimeout(() => {
+      el.style.display = 'none';
+    }, 300);
+  });
+  document.querySelectorAll('.sub-section').forEach(sub => sub.classList.remove('show'));
+  document.getElementById('mainContent').style.display = 'block';
+}
+function showSubSection(subId, parentId) {
+  const parentElement = document.getElementById(parentId);
+  const subSections = parentElement.querySelectorAll('.sub-section');
+  subSections.forEach(sub => {
+    sub.id === subId ? sub.classList.add('show') : sub.classList.remove('show');
+  });
+}
+function addCommentToMain() {
+  const nameInput = document.getElementById('name');
+  const messageInput = document.getElementById('message');
+  const name = nameInput.value.trim() || 'Anonymous';
+  const message = messageInput.value.trim();
+  if (message) {
+    const div = document.createElement('div');
+    div.className = 'comment';
+    div.innerHTML = `<strong>${name}</strong> ${message}`;
+    document.getElementById('commentList').appendChild(div);
+    nameInput.value = '';
+    messageInput.value = '';
+  }
+}
+function addCommentToPost(button, commentListId) {
+  const commentList = document.getElementById(commentListId);
+  const postSection = button.closest('.post-section');
+  const nameInput = document.getElementById('postName'); // Use the name from the post form
+  const commentTextarea = postSection.querySelector('textarea');
+
+  const name = nameInput.value.trim() || 'Anonymous';
+  const comment = commentTextarea.value.trim();
+
+  if (comment) {
+    const div = document.createElement('div');
+    div.className = 'comment';
+    div.innerHTML = `<strong>${name}</strong> ${comment}`;
+    commentList.appendChild(div);
+    commentTextarea.value = ''; // Clear the textarea
+  }
+}
+function openLightbox(src) {
+  const lb = document.getElementById('lightbox');
+  lb.style.display = 'flex';
+  document.getElementById('lightbox-img').src = src;
+}
+function closeLightbox() {
+  document.getElementById('lightbox').style.display = 'none';
+  document.getElementById('lightbox-img').src = '';
+}
+function react(element, emoji) {
+  console.log(`User reacted with ${emoji}`);
+  element.style.transform = 'scale(1.2)';
+  setTimeout(() => element.style.transform = 'scale(1)', 200);
+}
+
+// Functions for the post modal
+function openPostModal() {
+  document.getElementById('postModal').style.display = 'block';
+}
+function closePostModal() {
+  document.getElementById('postModal').style.display = 'none';
+}
+function createNewPost() {
+  const name = document.getElementById('postName').value.trim() || 'Anonymous';
+  const message = document.getElementById('postMessage').value.trim();
+  const photoFile = document.getElementById('postPhoto').files[0];
+  let imageUrl = '';
+
+  if (message || p
